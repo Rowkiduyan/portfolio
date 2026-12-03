@@ -1041,7 +1041,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .monster,
-  .monster.is-happy {
+  .monster.is-happy,
+  .sidekick-monster {
     animation: none;
   }
 }
@@ -1108,5 +1109,130 @@
   /* Photo is centered on phones, so center the heading across the full width */
   #about .section-title {
     width: auto;
+  }
+}
+
+.chat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.chat input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.chat p {
+  width: fit-content;
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin: 0 0 8px;
+}
+
+.chat .user {
+  margin-left: auto;
+  background-color: var(--accent-strong);
+  color: #fff;
+}
+
+.chat .monster-bubble {
+  white-space: normal;
+  border-radius: 0;
+  padding: 4px 8px;
+  margin: 16px 12px 28px;
+}
+
+.chat-title{
+  margin-bottom: 16px;
+}
+
+/* Mini monster sidekick: pinned to the bottom-left corner.
+   z-index 45: above the peeking monster (40), below the tongue (50)
+   and the Projects zoom (100). */
+.sidekick {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Remove the browser's grey button look; only the monster shows */
+.sidekick-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Visible ring when the button is reached with the Tab key */
+.sidekick-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.sidekick-monster {
+  display: block;
+  animation: monster-bob 3s ease-in-out infinite;
+}
+
+.sidekick-monster svg {
+  display: block;
+  width: 64px;
+  height: auto;
+}
+
+.sidekick-bubble {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 56px;
+}
+
+/* Move the bubble's tail to its left side, so it points at the monster */
+.sidekick-bubble::after {
+  left: calc(var(--px) * 2);
+}
+
+/* Chat window above the monster: never wider than the screen
+   (16px gap on each side) */
+.sidekick .chat {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+}
+
+/* Only the messages scroll, so the input always stays visible */
+.chat-messages {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+/* Input and Send button side by side; the input takes the leftover space */
+.chat-row {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* On phones the peeking monster's bubble (bottom-right) reaches far to the
+   left, so hide the sidekick's bubble there to keep them from overlapping */
+@media (max-width: 600px) {
+  .sidekick-bubble {
+    display: none;
   }
 }

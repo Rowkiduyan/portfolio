@@ -577,7 +577,7 @@ function App() {
             </p>
             <p className="text">
               I build apps that solve a real problem end to end: a fleet monitor that warns drowsy drivers, an HR system, 
-              and a Discord bot that sets up clan wars for a 60-member server. I design how each app works, from features and user flows 
+              and a Discord bot that sets up clan wars for a 80-member server. I design how each app works, from features and user flows 
               to the database, and build with AI tools like Claude. Then I handle the Supabase setup, deployment and testing.
             </p>
             <p className="text">
@@ -714,7 +714,6 @@ function App() {
         </Section>
       </main>
       <ChatBot />
-
       <footer className="footer">
         <div className="container">© 2026 Charles Duain T. Roque</div>
       </footer>
