@@ -69,7 +69,7 @@ const projects = [
       'Built a Discord bot with discord.js and TypeScript that matches clans by size, server, and war format through a queue or a public war board.',
       'Automated match setup: creates a group chat for both clans in the bot\'s server and pings members when the war starts.',
       'Added challenges, war booking with reschedule/cancel, and per-clan rules, stored in Supabase and hosted on Railway.',
-      'Serves a community server of about 60 users.',
+      'Serves a community server of about 80 users.',
     ],
     tech: ['TypeScript', 'discord.js', 'Supabase', 'Railway'],
     live: 'https://discord.com/oauth2/authorize?client_id=1571914145618599956&permissions=268568592&integration_type=0&scope=bot+applications.commands',
@@ -120,7 +120,7 @@ const skills = [
   {
     group: 'Tools',
     icon: 'wrench',
-    items: ['Git', 'GitHub', 'DigitalOcean', 'System Testing', 'UI/UX Basics'],
+    items: ['Git', 'GitHub', 'DigitalOcean'],
   },
 ]
 
