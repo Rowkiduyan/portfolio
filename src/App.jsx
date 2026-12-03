@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ContactMonster from './ContactMonster.jsx'
 import PeekMonster from './PeekMonster.jsx'
 import './App.css'
+import ChatBot from './ChatBot.jsx'
 
 const LENS_SIZE = 200
 
@@ -712,6 +713,7 @@ function App() {
           </div>
         </Section>
       </main>
+      <ChatBot />
 
       <footer className="footer">
         <div className="container">© 2026 Charles Duain T. Roque</div>
