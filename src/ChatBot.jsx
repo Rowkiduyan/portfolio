@@ -19,31 +19,34 @@ export default function ChatBot() {
     setIsOpen(!isOpen)
   }
 
-    async function send(e) {
-      e.preventDefault()
-      const question = text
-      const newQuest = question.trim() 
-      if (!newQuest){
+     async function send(e) {
+    e.preventDefault()
+    const question = text
+    const newQuest = question.trim()
+    if (!newQuest) {
       return
     }
-      const withQuestion = [...messages, { role: "user", content: question }]
-      setMessages(withQuestion)
-      setText("")
 
-      const notes = findNotes(question)
+    const withQuestion = [...messages, { role: "user", content: question }]
+    setMessages(withQuestion)
+    setText("")
 
-      
-      setIsLoading(true)
-      
+    const notes = findNotes(question)
+    setIsLoading(true)
+
+    try {
       const answer = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: question, notes: notes }),
       })
       const data = await answer.json()
-
       setMessages([...withQuestion, { role: "assistant", content: data.reply }])
-      setIsLoading(false)
+    } catch {
+      setMessages([...withQuestion, { role: "assistant", content: "The monster's tired, try again later!" }])
+    }
+
+    setIsLoading(false)
   }
 
   return (
@@ -55,6 +58,7 @@ export default function ChatBot() {
             {messages.map((message, i) => (
               <p key={i} className={bubbleClass(message.role)}> {message.content}</p>
             ))}
+            {isLoading && <p className="monster-bubble assistant">typing…</p>}
           </div>
           <form className="chat-row" onSubmit={send}>
             <input placeholder="Ask a question…" value={text} onChange={(e) => setText(e.target.value)} />
