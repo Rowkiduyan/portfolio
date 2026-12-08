@@ -13,27 +13,37 @@ export default function ChatBot() {
   const [text, setText] = useState("")
   const [messages, setMessages] = useState([])
   const [isOpen, setIsOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   function toggleChat() {
     setIsOpen(!isOpen)
   }
 
-    async function send() {
-    const question = text
-    const withQuestion = [...messages, { role: "user", content: question }]
-    setMessages(withQuestion)
-    setText("")
+    async function send(e) {
+      e.preventDefault()
+      const question = text
+      const newQuest = question.trim() 
+      if (!newQuest){
+      return
+    }
+      const withQuestion = [...messages, { role: "user", content: question }]
+      setMessages(withQuestion)
+      setText("")
 
-    const notes = findNotes(question)
+      const notes = findNotes(question)
 
-    const answer = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: question, notes: notes }),
-    })
-    const data = await answer.json()
+      
+      setIsLoading(true)
+      
+      const answer = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question, notes: notes }),
+      })
+      const data = await answer.json()
 
-    setMessages([...withQuestion, { role: "assistant", content: data.reply }])
+      setMessages([...withQuestion, { role: "assistant", content: data.reply }])
+      setIsLoading(false)
   }
 
   return (
@@ -46,10 +56,10 @@ export default function ChatBot() {
               <p key={i} className={bubbleClass(message.role)}> {message.content}</p>
             ))}
           </div>
-          <div className="chat-row">
+          <form className="chat-row" onSubmit={send}>
             <input placeholder="Ask a question…" value={text} onChange={(e) => setText(e.target.value)} />
-            <button className="btn btn-primary btn-small" onClick={send}>Send</button>
-          </div>
+            <button type="submit" className="btn btn-primary btn-small" disabled={isLoading}>Send</button>
+          </form>
         </div>
       )}
 
