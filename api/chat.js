@@ -19,7 +19,7 @@ export default async function handler(req, res) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "liquid/lfm-3-1.7b:free",
+      model: "liquid/fake-model",
       messages: [
         { role: "system", content: instructions },              // NEW: the briefing goes first
         { role: "user", content: question },

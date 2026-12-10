@@ -14,6 +14,9 @@ export function findNotes(question) {
     const words = question.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ");
     const bigWords = words.filter((word) => word.length > 3);
     const usefulWords = bigWords.filter((word) => !fillerWords.includes(word))
+    if (usefulWords.length === 0) {
+      return notes.filter((note) => note.startsWith("About:"))
+    }
     const shortWords = usefulWords.map(trimPlural)
     function matches(note) {
         return shortWords.some((word) => note.toLowerCase().replace(/[^a-z0-9 ]/g, "").includes(word))
