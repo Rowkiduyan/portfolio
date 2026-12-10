@@ -11,8 +11,8 @@ export default async function handler(req, res) {
 
   Notes:
   ${notes.join("\n")}`                                             // NEW: the briefing
-
-  const answer = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  try{
+    const answer = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
@@ -31,5 +31,13 @@ export default async function handler(req, res) {
   console.log("OpenRouter said:", answer.status, JSON.stringify(data))
   const reply = data.choices[0].message.content
 
+   
   res.status(200).json({ reply: reply })
+  }
+
+  catch (error){
+      console.log("OpenRouter failed:", error)
+      res.status(500).json({ error: "AI service is busy" })
+  }
+  
 }
