@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   const instructions = `You are a helpful assistant on Charles Roque's portfolio website.
   Answer questions about Charles using ONLY the notes below.
   If the notes don't have the answer, say: "That question is out of my knowledge. You can email Charles at charlesroque0114@gmail.com."
-  Keep answers short and friendly.
+  Keep answers short and friendly. Keep answers short and friendly. Talk about Charles directly, as if you know him. Never mention "notes". Only list things that are in the notes. Never add guesses or extra items.
 
   Notes:
   ${notes.join("\n")}`                                             // NEW: the briefing
