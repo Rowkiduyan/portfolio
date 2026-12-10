@@ -40,6 +40,10 @@ export default function ChatBot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: question, notes: notes }),
       })
+
+      if(!answer.ok) {
+        throw new Error("Server said no")
+      }
       const data = await answer.json()
       setMessages([...withQuestion, { role: "assistant", content: data.reply }])
     } catch {
