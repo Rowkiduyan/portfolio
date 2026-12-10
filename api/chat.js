@@ -1,14 +1,16 @@
+import { findNotes } from "../src/search.js"
+
 export default async function handler(req, res) {
   const question = req.body.question
-  const notes = req.body.notes                                   // NEW: the notes your search found
+  const notes = findNotes(question)                                   // the server searches its own notes
 
   const instructions = `You are a helpful assistant on Charles Roque's portfolio website.
-Answer questions about Charles using ONLY the notes below.
-If the notes don't have the answer, say: "That question is out of my knowledge. You can email Charles at charlesroque0114@gmail.com."
-Keep answers short and friendly.
+  Answer questions about Charles using ONLY the notes below.
+  If the notes don't have the answer, say: "That question is out of my knowledge. You can email Charles at charlesroque0114@gmail.com."
+  Keep answers short and friendly.
 
-Notes:
-${notes.join("\n")}`                                             // NEW: the briefing
+  Notes:
+  ${notes.join("\n")}`                                             // NEW: the briefing
 
   const answer = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",

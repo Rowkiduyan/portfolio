@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { findNotes } from "./search.js"
 import { MonsterArt } from "./ContactMonster.jsx"
 
 function bubbleClass(role) {
@@ -31,14 +30,14 @@ export default function ChatBot() {
     setMessages(withQuestion)
     setText("")
 
-    const notes = findNotes(question)
+    
     setIsLoading(true)
 
     try {
       const answer = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: question, notes: notes }),
+        body: JSON.stringify({ question: question }),
       })
 
       if(!answer.ok) {
