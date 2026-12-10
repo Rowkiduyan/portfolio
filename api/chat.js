@@ -1,6 +1,9 @@
 import { findNotes } from "../src/search.js"
 
 export default async function handler(req, res) {
+  if(req.method !== "POST"){
+    return res.status(405).json({ error: "Use POST"})
+  }
   const question = req.body.question
   const notes = findNotes(question)                                   // the server searches its own notes
 
