@@ -28,6 +28,7 @@ export default async function handler(req, res) {
   })
 
   const data = await answer.json()
+  console.log("OpenRouter said:", answer.status, JSON.stringify(data))
   const reply = data.choices[0].message.content
 
   res.status(200).json({ reply: reply })
