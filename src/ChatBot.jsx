@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { MonsterArt } from "./ContactMonster.jsx"
 
 function bubbleClass(role) {
@@ -13,6 +13,14 @@ export default function ChatBot() {
   const [messages, setMessages] = useState([])
   const [isOpen, setIsOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const boxRef = useRef(null)
+
+  useEffect(() => {
+    if (!boxRef.current) {
+      return
+    }
+    boxRef.current.scrollTop = boxRef.current.scrollHeight
+  }, [messages, isLoading, isOpen])
 
   function toggleChat() {
     setIsOpen(!isOpen)
@@ -57,7 +65,7 @@ export default function ChatBot() {
       {isOpen && (
         <div className="chat">
           <h3 className="chat-title">Ask the monster about Charles.</h3>
-          <div className="chat-messages">
+          <div className="chat-messages" ref={boxRef} >
             {messages.map((message, i) => (
               <p key={i} className={bubbleClass(message.role)}> {message.content}</p>
             ))}
