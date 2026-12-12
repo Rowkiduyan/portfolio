@@ -1,4 +1,18 @@
 import { findNotes } from "../src/search.js"
+import { Ratelimit } from "@upstash/ratelimit"
+import { Redis } from "@upstash/redis"
+
+const perMinute = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(5, "1 m"),
+  prefix: "chat-minute",
+})
+
+const perDay = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(30, "1 d"),
+  prefix: "chat-day",
+})
 
 export default async function handler(req, res) {
   if(req.method !== "POST"){
@@ -14,6 +28,13 @@ export default async function handler(req, res) {
   }
   if (question.length > 500) {
     return res.status(400).json({ error: "Question is too long" })
+  }
+  const ip = req.headers["x-forwarded-for"] || "unknown"
+  const minute = await perMinute.limit(ip)
+  const day = await perDay.limit(ip)
+
+  if (minute.success === false || day.success === false) {
+    return res.status(429).json({ error: "Too many questions, try again later" })
   }
   const notes = findNotes(question)                                   // the server searches its own notes
 
