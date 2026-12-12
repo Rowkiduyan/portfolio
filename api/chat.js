@@ -5,6 +5,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Use POST"})
   }
   const question = req.body.question
+
+  if (typeof question !== "string") {
+    return res.status(400).json({ error: "Question must be text" })
+  }
+  if (!question.trim()) {
+    return res.status(400).json({ error: "Question is empty" })
+  }
+  if (question.length > 500) {
+    return res.status(400).json({ error: "Question is too long" })
+  }
   const notes = findNotes(question)                                   // the server searches its own notes
 
   const instructions = `You are a helpful assistant on Charles Roque's portfolio website.
