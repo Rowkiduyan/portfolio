@@ -18,7 +18,11 @@ export default async function handler(req, res) {
   if(req.method !== "POST"){
     return res.status(405).json({ error: "Use POST"})
   }
-  const question = req.body.question
+
+  if (!req.headers["content-type"]?.startsWith("application/json")) {
+  return res.status(415).json({ error: "Send JSON" })
+}
+  const question = req.body?.question
 
   if (typeof question !== "string") {
     return res.status(400).json({ error: "Question must be text" })
