@@ -1128,12 +1128,21 @@
   padding: 0 12px;
 }
 
-.chat p {
+.chat-messages > * {
   width: fit-content;
   max-width: 80%;
   padding: 8px 12px;
   border-radius: 12px;
   margin: 0 0 8px;
+}
+
+.chat-messages p,
+.chat-messages ul {
+  margin: 0 0 0px;
+}
+
+.chat-messages ul {
+  padding-left: 20px;
 }
 
 .chat .user {

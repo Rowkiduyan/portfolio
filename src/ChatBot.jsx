@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react"
 import { MonsterArt } from "./ContactMonster.jsx"
+import ReactMarkdown from "react-markdown"
+
 
 function bubbleClass(role) {
   if (role === "assistant") {
@@ -67,7 +69,7 @@ export default function ChatBot() {
           <h3 className="chat-title">Ask the monster about Charles.</h3>
           <div className="chat-messages" ref={boxRef} >
             {messages.map((message, i) => (
-              <p key={i} className={bubbleClass(message.role)}> {message.content}</p>
+              <div key={i} className={bubbleClass(message.role)}><ReactMarkdown>{message.content}</ReactMarkdown></div>
             ))}
             {isLoading && <p className="monster-bubble assistant">typing…</p>}
           </div>
