@@ -28,7 +28,7 @@ export default function ChatBot() {
     setIsOpen(!isOpen)
   }
 
-     async function send(e) {
+  async function send(e) {
     e.preventDefault()
     const question = text
     const newQuest = question.trim()
@@ -40,7 +40,6 @@ export default function ChatBot() {
     setMessages(withQuestion)
     setText("")
 
-    
     setIsLoading(true)
 
     try {
@@ -50,11 +49,16 @@ export default function ChatBot() {
         body: JSON.stringify({ question: question }),
       })
 
-      if(!answer.ok) {
-        throw new Error("Server said no")
+      // CHANGED: show the server's own message for sender mistakes (4xx),
+      // and the friendly line for server problems (5xx)
+      if (!answer.ok) {
+        const problem = await answer.json()
+        const message = answer.status < 500 ? problem.error : "The monster's tired, try again later!"
+        setMessages([...withQuestion, { role: "assistant", content: message }])
+      } else {
+        const data = await answer.json()
+        setMessages([...withQuestion, { role: "assistant", content: data.reply }])
       }
-      const data = await answer.json()
-      setMessages([...withQuestion, { role: "assistant", content: data.reply }])
     } catch {
       setMessages([...withQuestion, { role: "assistant", content: "The monster's tired, try again later!" }])
     }
@@ -94,6 +98,4 @@ export default function ChatBot() {
       </button>
     </div>
   )
-
-  
 }
