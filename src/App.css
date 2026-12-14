@@ -30,9 +30,10 @@
 }
 
 .nav nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 12px;
 }
 
 .nav nav a {
