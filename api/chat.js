@@ -29,12 +29,19 @@ export default async function handler(req, res) {
   if (question.length > 500) {
     return res.status(400).json({ error: "Question is too long" })
   }
-  const ip = req.headers["x-forwarded-for"] || "unknown"
-  const minute = await perMinute.limit(ip)
-  const day = await perDay.limit(ip)
-  console.log("rate", ip, minute.remaining, day.remaining)
 
-  if (minute.success === false || day.success === false) {
+  try {
+    const ip = req.headers["x-forwarded-for"] || "unknown"
+    const minute = await perMinute.limit(ip)
+    const day = await perDay.limit(ip)
+    console.log("rate", ip, minute.remaining, day.remaining)
+
+    if (minute.success === false || day.success === false) {
+      return res.status(429).json({ error: "Too many questions, try again later" })
+    }
+  }
+  catch (error) {
+    console.log("Rate limit failed:", error)
     return res.status(429).json({ error: "Too many questions, try again later" })
   }
   const notes = findNotes(question)                                   // the server searches its own notes
