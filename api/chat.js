@@ -47,21 +47,21 @@ export default async function handler(req, res) {
     // check the minute first, and stop right away if it says no
     const minute = await perMinute.limit(ip)
     console.log("rate minute", ip, minute.remaining)
-    if (minute.success === false) {
+    if (minute.success === false || minute.reason === "timeout") {
       return res.status(429).json({ error: "Too many questions, try again later" })
     }
 
     // only reach the daily counter if the minute said yes
     const day = await perDay.limit(ip)
     console.log("rate day", ip, day.remaining)
-    if (day.success === false) {
+    if (day.success === false || day.reason === "timeout") {
       return res.status(429).json({ error: "Too many questions, try again later" })
     }
 
     // NEW: the shared page. Same key "all" for everyone, so changing addresses can't escape it
     const all = await perAll.limit("all")
     console.log("rate all", all.remaining)
-    if (all.success === false) {
+    if (all.success === false || all.reason === "timeout") {
       return res.status(429).json({ error: "The monster is resting for today, try again tomorrow" })
     }
   }
