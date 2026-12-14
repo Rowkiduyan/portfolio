@@ -1156,6 +1156,9 @@
   border-radius: 0;
   padding: 4px 8px;
   margin: 16px 12px 28px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .chat-title{
