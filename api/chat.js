@@ -32,6 +32,7 @@ export default async function handler(req, res) {
   const ip = req.headers["x-forwarded-for"] || "unknown"
   const minute = await perMinute.limit(ip)
   const day = await perDay.limit(ip)
+  console.log("rate", ip, minute.remaining, day.remaining)
 
   if (minute.success === false || day.success === false) {
     return res.status(429).json({ error: "Too many questions, try again later" })
